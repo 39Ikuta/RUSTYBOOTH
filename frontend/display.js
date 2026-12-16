@@ -3,6 +3,7 @@
 const guestDisplay = (() => {
   const button = document.querySelector('#display');
   const buffer = document.createElement('canvas');
+  let browsingUntil = 0, qrOpen = false;
   let channel, lastSeen = 0, encoding = false, currentPrint = null;
   const send = data => channel?.postMessage(data);
   const limit = 60, session = [], album = [], savedHere = new Set();
@@ -13,7 +14,7 @@ const guestDisplay = (() => {
     if (!visible()) return;
     const notice = $('#notice');
     send({type:'state',live:!video.hidden,status:$('#status').textContent,
-      count:$('#count').textContent, single, shooting, importing,
+      hand:handsFree.hint, count:$('#count').textContent, single, shooting, importing,
       caption:!notice.hidden && notice.classList.contains('roast') ? notice.textContent : ''});
   }
   function clearPrint() {
@@ -185,7 +186,17 @@ const guestDisplay = (() => {
     channel.onmessage = ({data}) => {
       if (data === 'frame') return frame();
       if (data === 'closed') detach();
+      if (data === 'browse') {
+        browsingUntil = Date.now()+5000;
+        handsFree.pause();
+      }
+      if (data?.type === 'qrDialog') {
+        qrOpen = data.open;
+        handsFree.pause();
+      }
       if (data?.type==='pick' && !shooting && !importing && pictures().some(item=>item.name===data.name)) {
+        browsingUntil = Date.now()+5000;
+        handsFree.pause();
         currentPrint=null;
         selectPrint(data.name,'No Drive link for this photo.');
       }
@@ -204,6 +215,8 @@ const guestDisplay = (() => {
   });
   function detach() {
     lastSeen=0;
+    qrOpen=false;
+    browsingUntil=0;
     loading?.abort();
     qrRequest?.abort();
     clearTimeout(qrRetry);
@@ -215,5 +228,7 @@ const guestDisplay = (() => {
   button.onclick = open;
   const observer = new MutationObserver(sync);
   for (const id of ['status','count','notice']) observer.observe(document.getElementById(id),{childList:true,attributes:true});
-  return {sync,clearPrint,preview,addShot,discard,saved,refreshEvent,selectPrint};
+  return {sync,clearPrint,preview,addShot,discard,saved,refreshEvent,selectPrint,
+    get reviewing(){return qrOpen || browsingUntil>Date.now() || currentPrint?.until>Date.now();}
+  };
 })();

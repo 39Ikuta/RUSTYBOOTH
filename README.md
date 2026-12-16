@@ -20,6 +20,14 @@ The first public build uses a fresh settings profile on Windows. If you used a p
 
 **Saving behavior** — The booth automatically saves finished camera prints and imports. Demo captures stay in memory unless you choose Download. Imported photos still save during a demo. Use **Download** to save an edited version or another copy.
 
+## Hands-free start
+
+Open **Settings**, turn on **Hand gestures**, choose **Open palm** or **Peace sign**, and select **Done**. Start the camera. Hold the selected sign steady for 1.5 seconds until the progress bar fills. One hold starts the full countdown sequence for a strip or Polaroid. Lower your hand and pose. The normal save locations apply, including any configured Drive folder.
+
+The operator and guest screens show the same prompt. **Cancel** stops a countdown. After a session, lower the sign for at least 0.8 seconds to rearm. You can still take photos manually. Detection pauses during print review, saving, and settings changes. If saving fails, check the copy before enabling gestures again.
+
+Gestures start off on every launch. Demo mode always uses manual controls. Recognition runs locally on reduced frames from the existing camera. The worker processes one frame at a time and sends no images to an external service. It requires a current WebView2 runtime with WebAssembly SIMD support.
+
 ## Google Drive and guest access
 
 - For a second copy, select a streamed folder in Google Drive for desktop. Paste the matching folder link or let the app detect it. Select **Check & save**. A folder URL alone cannot upload files.
@@ -44,9 +52,10 @@ For a Windows installer, run `tauri bundle --bundles nsis` from the repository r
 
 ## Test
 
-Run the Rust tests and the Windows smoke test after building. The smoke test uses Python, Playwright and a temporary directory on NTFS. It launches the built executable with a synthetic 1080p camera, a separate WebView2 profile and simulated Drive folders.
+Run the gesture timing tests with Node.js, then run the Rust tests and the Windows smoke test after building. The smoke test uses Python, Playwright and a temporary directory on NTFS. It launches the built executable with a synthetic 1080p camera, a separate WebView2 profile and simulated Drive folders.
 
 ```powershell
+node --test tests/gesture-gate.cjs
 cargo test --locked --release --manifest-path src-tauri/Cargo.toml
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r tests/requirements.txt
@@ -60,5 +69,7 @@ py -m venv .venv
 - [tests](tests/) contains the desktop smoke test. Rust unit tests live alongside the storage code.
 
 Keep photos, exported designs, machine settings and signing keys outside the source tree. The build embeds the contents of `frontend/`, including files that Git ignores. Publish installers as release assets.
+
+The local detector uses [MediaPipe Tasks Vision 0.10.35](https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.35) with the [Gesture Recognizer v1 model](https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task). The [runtime license](frontend/assets/gestures/LICENSE) and runtime files are bundled alongside the model.
 
 Bundled third-party notices are available for [Fredoka](frontend/assets/fredoka-license.txt), [Nunito](frontend/assets/nunito-license.txt), [Leckerli One](frontend/assets/leckerli-one-license.txt) and the [QR generator](frontend/assets/qrcode-license.txt).

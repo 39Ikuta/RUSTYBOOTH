@@ -11,6 +11,9 @@
   <script src="audio.js" defer></script>
   <script src="events.js" defer></script>
   <script src="display.js" defer></script>
+  <link rel="stylesheet" href="gestures.css">
+  <script src="gesture-gate.js" defer></script>
+  <script src="gestures.js" defer></script>
   <script src="booth.js" defer></script>
 </head>
 <body>
@@ -91,7 +94,8 @@
     <button id="display" title="Open live view and gallery on a second screen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg>Second screen</button>
     <button id="music" title="Play music" aria-pressed="false"><svg><use href="#notes"/></svg>Music</button>
     <button id="audio" title="Mute voice and shutter" aria-pressed="true"><svg><use href="#sound"/></svg>Voice</button>
-    <button id="guide" title="How it works"><svg><use href="#help"/></svg>How it works</button>
+    <button id="settingsButton" aria-haspopup="dialog" aria-controls="settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 2-.6 2.5-2.2 1.2-2.4-.6-2.1 3.7 1.8 1.9v2.6l-1.8 1.9 2.1 3.7 2.4-.6 2.2 1.2L10 22h4l.6-2.5 2.2-1.2 2.4.6 2.1-3.7-1.8-1.9v-2.6l1.8-1.9-2.1-3.7-2.4.6-2.2-1.2L14 2Z"/><circle cx="12" cy="12" r="3.5"/></svg>Settings</button>
+    <button id="guide" title="How it works" aria-label="How it works"><svg><use href="#help"/></svg>How it works</button>
   </nav>
 </header>
 <main>
@@ -109,6 +113,7 @@
         </label>
         <button id="flip" class="glass" aria-pressed="true" title="Mirror camera" aria-label="Mirror camera"><svg><use href="#mirror"/></svg></button>
       </div>
+      <div id="handHint" class="handHint" hidden><span></span><progress max="100" value="0" aria-label="Gesture hold"></progress></div>
       <div id="count" aria-live="polite"></div>
       <div class="actions">
         <button class="primary" id="start"><svg><use href="#camera"/></svg><span>Start camera</span></button>
@@ -174,9 +179,27 @@
     <li>Choose a filter, frame color and PNG or JPEG before shooting or importing. Each print saves automatically with today's date below the logo. Use <b>Download</b> for an extra copy or to save later edits.</li>
     <li>Use <b>Event studio</b> to customize your design. Export the event and import it on another computer to share its design and gallery. Use <b>New event</b> for a fresh gallery.</li>
     <li>Set <b>Save locations</b> on each PC. Once Drive syncs, scan the QR for the finished print. Press <b>Q</b> to enlarge it or choose an earlier photo to show its code. Use <b>Try demo</b> to rehearse without auto-saving demo shots.</li>
+    <li>Enable <b>Hand gestures</b> in <b>Settings</b> to start a whole strip or Polaroid with one 1.5-second hold. Use <b>Cancel</b> to stop the countdown.</li>
     <li><b>Music</b> plays or pauses the soundtrack. <b>Voice</b> controls prompts, countdowns, the shutter chime and optional roasts.</li>
   </ol>
   <form method="dialog"><button class="primary">Got it</button></form>
+</dialog>
+<dialog id="settings" class="editor" aria-labelledby="settingsTitle">
+  <h2 id="settingsTitle">Settings</h2>
+  <label class="handToggle">
+    <span>Hand gestures</span>
+    <input type="checkbox" role="switch" id="handEnabled" aria-describedby="handHelp">
+    <span id="handValue" aria-hidden="true">Off</span>
+  </label>
+  <p id="handHelp">Turn on the camera, then hold your sign for 1.5 seconds to start the countdown. Lower your hand before the next session.</p>
+  <fieldset id="handOptions" disabled>
+    <legend>Start gesture</legend>
+    <label><input type="radio" name="sign" value="Open_Palm" checked><span aria-hidden="true">🖐️</span>Open palm</label>
+    <label><input type="radio" name="sign" value="Victory"><span aria-hidden="true">✌️</span>Peace sign</label>
+  </fieldset>
+  <p>Changes apply immediately. Detection runs on this PC and starts off each time you open the app. Demo mode uses manual controls.</p>
+  <p id="handError" role="status" hidden></p>
+  <div class="buttons"><button class="primary" data-close>Done</button></div>
 </dialog>
 <dialog id="viewer" aria-label="Full print">
   <img alt="Full framed print">

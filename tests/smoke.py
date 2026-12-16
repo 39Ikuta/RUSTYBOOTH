@@ -122,7 +122,14 @@ def run(exe, profile):
             assert page.title() == 'Photobooth'
             assert guest.title() == 'Photobooth | Guest display'
             assert page.evaluate("studio.active.eventName") == 'Photobooth'
+            page.click('#settingsButton')
+            assert not page.is_checked('#handEnabled')
+            assert page.is_checked('[value=Open_Palm]')
+            assert page.locator('#handOptions input').first.is_disabled()
+            page.check('#handEnabled')
+            page.click('#settings [data-close]')
             page.locator('#demo').click()
+            assert page.locator('#handHint').is_hidden()
             guest.locator('#feed').wait_for(state='visible')
             guest.screenshot(path=str(profile.parent / 'demo.png'))
             await_frame = "document.querySelector('#feed').width === 960"
@@ -154,6 +161,18 @@ def run(exe, profile):
             assert page.evaluate("window.result") == [1920, 'live']
             guest.locator('#feed').wait_for(state='visible')
             print("PASS simulated denial and retry, camera live")
+            wait_until(page, "handsFree.hint?.text.includes('Open palm')")
+            wait_until(guest, "document.querySelector('#handHint').textContent.includes('Open palm')")
+            page.click('#settingsButton')
+            page.locator('[value=Victory]').check()
+            page.click('#settings [data-close]')
+            wait_until(guest, "document.querySelector('#handHint').textContent.includes('Peace sign')")
+            page.click('#settingsButton')
+            page.uncheck('#handEnabled')
+            page.click('#settings [data-close]')
+            wait_until(guest, "document.querySelector('#handHint').hidden")
+            assert page.evaluate("handsFree.hint === null && window.calls === 2")
+            print("PASS gesture defaults, local worker, live guest hints and off switch")
             page.locator('#formats button').nth(1).click()
             page.select_option('#seconds','10')
             page.locator('#start').click()

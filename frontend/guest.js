@@ -122,6 +122,11 @@ async function startGuest() {
       if (!live) {canvas.hidden=true;waiting=0;}
       ui.feature.hidden=ui.backdrop.hidden=live;
       ui.timer.textContent=data.count;
+      ui.handHint.hidden=!live || busy || !data.hand;
+      if (!ui.handHint.hidden) {
+        ui.handHint.firstElementChild.textContent=data.hand.text;
+        ui.handHint.lastElementChild.value=data.hand.percent;
+      }
       ui.caption.textContent=data.caption;
       ui.caption.hidden=!data.caption;
       if(live) {
@@ -150,7 +155,7 @@ async function startGuest() {
       try { await photo.decode(); } catch { return; }
       if (photo.getAttribute('src')!==data.image) return;
       photo.hidden = false;
-      previewTimeout = setTimeout(clearPrint,5000);
+      previewTimeout = setTimeout(clearPrint,Math.max(0,data.until-Date.now()));
       return;
     }
     if (data.type !== 'frame' || !live || decoding) return;
@@ -189,10 +194,14 @@ async function startGuest() {
   window.addEventListener('resize',label);
   label();
   ui.full.onclick=()=>fullscreen();
-  ui.qrCard.onclick=()=>ui.qrDialog.showModal();
+  ui.qrCard.onclick=()=>{
+    ui.qrDialog.showModal();
+    post({type:'qrDialog',open:true});
+  };
+  ui.qrDialog.onclose=()=>post({type:'qrDialog',open:false});
   ui.qrDialog.onclick=()=>ui.qrDialog.close();
-  ui.prev.onclick=()=>{turn(-1);schedule();};
-  ui.next.onclick=()=>{turn(1);schedule();};
+  ui.prev.onclick=()=>{post('browse');turn(-1);schedule();};
+  ui.next.onclick=()=>{post('browse');turn(1);schedule();};
   document.onkeydown=e=>{
     if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
     if(e.key.toLowerCase()==='q'){

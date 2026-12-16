@@ -79,6 +79,7 @@ const desktop = (() => {
       }
       if (!current()) return;
       if (!local && driveName) guestDisplay.preview(image);
+      if (automatic && (!local || (storage.folder && !driveName))) handsFree.saveFailed();
       driveStatus.textContent=(local?'Saved on this PC':'Local save failed · Retry Download') +
         (driveName?' · Saved to Drive folder':storage.folder?' · Drive unavailable':' · Local only');
       guestDisplay.selectPrint(driveName,'No Drive copy yet. Ask the host to retry.');
@@ -86,6 +87,7 @@ const desktop = (() => {
       if(current()) {
         driveStatus.textContent='Save failed · Retry Download';
         notify(String(err));
+        if (automatic) handsFree.saveFailed();
       }
     } finally {
       pending--;

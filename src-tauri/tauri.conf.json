@@ -1,6 +1,6 @@
 {
   "productName": "Photobooth",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "identifier": "app.rustybooth.desktop",
   "build": {
     "frontendDist": "../frontend"
@@ -20,7 +20,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ipc: https://ipc.localhost http://ipc.localhost; object-src 'none'; base-uri 'none'"
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ipc: https://ipc.localhost http://ipc.localhost; object-src 'none'; base-uri 'none'"
     }
   },
   "bundle": {

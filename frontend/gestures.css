@@ -1,0 +1,36 @@
+/* Keep the settings entry visible even on the smaller operator screens. */
+nav #guide{width:42px;padding:0;gap:0;font-size:0}
+nav #guide svg{width:21px;height:21px}
+#settingsButton.enabled{background:var(--yellow);color:#153b37}
+@media(max-width:1230px){
+  nav #music,nav #audio{width:42px;padding:0;gap:0;font-size:0}
+  nav :is(#music,#audio) svg{width:21px;height:21px}
+}
+@media(min-width:850px) and (max-width:1030px){
+  nav #settingsButton{font-size:14px;width:auto;gap:6px;padding-inline:11px}
+}
+#settings{width:min(460px,94vw)}
+#settings .handToggle{display:flex;align-items:center;gap:10px;font-size:18px;margin-top:20px}
+#handEnabled{appearance:none;position:static;opacity:1;margin:0 0 0 auto;cursor:pointer;
+  width:50px;height:28px;border-radius:20px;background:#627572;padding:4px;flex:none}
+#handEnabled:before{content:'';display:block;width:20px;height:20px;border-radius:50%;background:white}
+#handEnabled:checked{background:#047453}
+#handEnabled:checked:before{transform:translateX(22px)}
+#handValue{min-width:25px;font-size:15px}
+#handOptions{display:flex;gap:10px;margin:19px 0 16px;border:0;padding:0}
+#handOptions legend{font-size:14px;font-weight:900;margin-bottom:7px}
+#handOptions label{display:flex;flex:1;justify-content:center;gap:6px;padding:13px 4px;
+  background:white;border-radius:15px;border:2px solid #c4d0ce}
+#handOptions label:has(:checked){border-color:#087355;background:#dff6eb}
+#handOptions input{appearance:none;position:absolute;width:1px;height:1px;opacity:0}
+#handOptions label:has(:focus-visible),#handEnabled:focus-visible{outline:3px solid #2865cc;outline-offset:3px}
+#handOptions span{font-size:22px}
+#handOptions:disabled label{filter:grayscale(1);opacity:.6;cursor:default}
+.handHint{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:grid;gap:.35em;
+  text-align:center;width:max-content;max-width:95%;padding:.55em 1em;color:white;background:#071f35eb;
+  font-weight:900;font-size:clamp(16px,1.55vw,40px);border:1px solid #ffffff65;border-radius:1em;
+  pointer-events:none;line-height:1.25}
+.stage .handHint{bottom:calc(7.7% + 70px);font-size:15px}
+.handHint progress{display:block;appearance:none;width:100%;height:.33em;border:none}
+.handHint progress::-webkit-progress-bar{background:#ffffff55;border-radius:2em}
+.handHint progress::-webkit-progress-value{background:#ffda53;border-radius:2em}

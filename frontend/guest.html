@@ -5,6 +5,7 @@
 <title>Photobooth | Guest display</title>
 <link rel="stylesheet" href="guest.css">
 <link rel="stylesheet" href="events.css">
+<link rel="stylesheet" href="gestures.css">
 <script src="guest.js" defer></script>
 </head>
 <body>
@@ -20,6 +21,7 @@
       <canvas id="feed" hidden></canvas>
       <div id="crop" hidden></div>
       <div class="label"><span id="mode">Welcome</span><span id="progress"></span></div>
+      <div id="handHint" class="handHint" hidden><span></span><progress max="100" value="0" aria-label="Gesture hold"></progress></div>
       <div id="timer"></div>
       <div id="blink"></div>
       <div id="caption" hidden></div>

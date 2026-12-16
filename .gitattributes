@@ -2,3 +2,6 @@
 *.wav binary
 *.woff2 binary
 *.ico binary
+*.wasm binary
+*.task binary
+frontend/assets/gestures/vision_* -text -diff

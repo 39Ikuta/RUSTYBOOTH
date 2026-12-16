@@ -184,7 +184,7 @@ function render() {
   $('#enlarge').hidden = !hasPhoto || frozen;
   $('#stop').hidden = !live || shooting;
   $('#import').hidden = shooting;
-  for (const control of document.querySelectorAll('#design,#storageButton,#type,#demo,#import,#seconds,#flip,#formats button,#clear,#looks button,#swatches button')) {
+  for (const control of document.querySelectorAll('#design,#settingsButton,#storageButton,#type,#demo,#import,#seconds,#flip,#formats button,#clear,#looks button,#swatches button')) {
     control.disabled = frozen;
   }
   $('#downloadButton').disabled = frozen || desktop.busy;
@@ -200,10 +200,12 @@ function render() {
   ];
   for (const [id, current] of groups) Array.from($(id).children).forEach((el,i) => pressed(el, i === current));
   drawPrint();
+  handsFree.refresh();
   guestDisplay.sync();
 }
 
 function stopCamera() {
+  handsFree.stop();
   if (shooting) {
     boothAudio.quiet();
     guestDisplay.discard(generation);
@@ -339,6 +341,12 @@ async function shutter() {
     return;
   }
   if (!stream) return startCamera();
+  return beginCapture();
+}
+
+async function beginCapture() {
+  if (!stream || connecting || shooting || importing) return;
+  handsFree.pause(true);
   const id = ++generation, shots = [];
   const delay = Number($('#seconds').value);
   shooting = true;
