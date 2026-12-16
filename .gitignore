@@ -1,0 +1,46 @@
+# Local builds, previews and installers
+/preview/
+/release/
+/target/
+/src-tauri/target/
+/src-tauri/gen/
+*.exe
+*.msi
+*.pdb
+*.nsis.zip
+*.sig
+
+# Local settings, exported designs and event photos
+storage.json
+storage.tmp
+*-event*.json
+PHOTOBOOTH-Strip-*.*
+PHOTOBOOTH-Polaroid-*.*
+*-PHOTOBOOTH-Strip-*.*
+*-PHOTOBOOTH-Polaroid-*.*
+/photos/
+/captures/
+
+# Credentials and signing material
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.key.pub
+
+# Python smoke tests and local tools
+.venv/
+__pycache__/
+*.py[cod]
+photobooth-smoke-*/
+*.y4m
+*.log
+node_modules/
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+Desktop.ini

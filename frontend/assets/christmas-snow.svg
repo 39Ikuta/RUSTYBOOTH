@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="132" viewBox="0 0 160 132">
+ <g fill="none" stroke="#56958a" stroke-width="2" stroke-linecap="round" opacity=".24">
+  <defs><path id="ice" d="M0-12V12M-4-9 0-5 4-9M-4 9 0 5 4 9"/>
+  <g id="flake">
+   <use href="#ice" transform="rotate(60)"/>
+   <use href="#ice" transform="rotate(-60)"/>
+   <use href="#ice"/>
+  </g>
+  </defs><use href="#flake" transform="translate(33 27) rotate(-12)"/>
+  <use href="#flake" transform="translate(126 106) scale(.7)"/>
+ </g>
+ <g fill="#478d81" opacity=".23">
+  <circle cx="82" cy="48" r="2"/><circle cx="141" cy="21" r="2.5"/><circle cx="23" cy="88" r="2"/><circle cx="64" cy="114" r="1.7"/><circle cx="110" cy="72" r="1.9"/>
+ </g>
+</svg>

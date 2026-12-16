@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photobooth | Guest display</title>
+<link rel="stylesheet" href="guest.css">
+<link rel="stylesheet" href="events.css">
+<script src="guest.js" defer></script>
+</head>
+<body>
+  <header>
+    <img class="brand" src="assets/christmas-logo.svg" alt="Photobooth">
+    <strong>Merry Christmas!</strong>
+    <button id="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>Full screen</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="backdrop"></div>
+      <img id="feature" src="assets/christmas-village.svg" alt="Slideshow">
+      <canvas id="feed" hidden></canvas>
+      <div id="crop" hidden></div>
+      <div class="label"><span id="mode">Welcome</span><span id="progress"></span></div>
+      <div id="timer"></div>
+      <div id="blink"></div>
+      <div id="caption" hidden></div>
+      <img id="printPreview" hidden alt="Your finished photobooth print">
+    </section>
+    <section class="gallery">
+      <h2>Recent shots <span id="total">0</span></h2>
+      <div id="grid"></div>
+      <div class="empty"><span>✦</span><b>Smile for the camera!</b> Your photos will appear here.</div>
+      <div class="pager" hidden>
+        <button id="prev" aria-label="Previous photos">‹</button>
+        <span id="range"></span>
+        <button id="next" aria-label="Next photos">›</button>
+      </div>
+      <button id="qrCard" disabled aria-haspopup="dialog" aria-controls="qrDialog">
+        <img id="qrImage" hidden alt="Your finished print on Google Drive">
+        <span aria-live="polite"><b id="qrHeading">Your photo QR</b><span id="qrDetail">Take a photo to get your code.</span><small id="qrHint"></small></span>
+      </button>
+    </section>
+  </main>
+  <dialog id="qrDialog" aria-labelledby="qrTitle">
+    <h2 id="qrTitle">Scan to download</h2>
+    <img id="qrLarge" alt="Your finished print on Google Drive">
+    <button>Back to gallery</button>
+  </dialog>
+
+</body>
+</html>

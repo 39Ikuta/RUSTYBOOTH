@@ -1,0 +1,23 @@
+[package]
+name = "photobooth"
+version = "1.0.2"
+edition = "2021"
+publish = false
+authors = ["Photobooth"]
+description = "Photobooth for Windows"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+base64 = "0.22"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+rfd = { version = "0.18", default-features = false }
+tauri = { version = "2", features = ["custom-protocol"] }
+
+[profile.release]
+opt-level = 1
+strip = true
